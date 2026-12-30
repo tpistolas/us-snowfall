@@ -1,0 +1,569 @@
+{
+  "generated_at": "2026-12-30T17:00:50.109660+00:00",
+  "elapsed_seconds": 45.9,
+  "default_timeframe": "1w",
+  "timeframes": [
+    {
+      "key": "1d",
+      "label": "1 Day (24h)",
+      "short_label": "1D",
+      "file": "data/contours_1d.geojson",
+      "dates": {
+        "start": "2026-12-29T12:00:00+00:00",
+        "end": "2026-12-30T12:00:00+00:00"
+      },
+      "source_file": "sfav2_CONUS_24h_2026123012.tif",
+      "stats": {
+        "min": 0.0,
+        "max": 57.34,
+        "p99": 6.93,
+        "mean_gt0": 2.83
+      },
+      "legend": [
+        {
+          "min_in": 0.5,
+          "max_in": 1,
+          "label": "0.5\"\u20131\"",
+          "color": "#dff3ff",
+          "line_color": "#7cc4f5"
+        },
+        {
+          "min_in": 1,
+          "max_in": 2,
+          "label": "1\"\u20132\"",
+          "color": "#a9dcff",
+          "line_color": "#4da6eb"
+        },
+        {
+          "min_in": 2,
+          "max_in": 4,
+          "label": "2\"\u20134\"",
+          "color": "#63b3f7",
+          "line_color": "#2b82d4"
+        },
+        {
+          "min_in": 4,
+          "max_in": 6,
+          "label": "4\"\u20136\"",
+          "color": "#2d82e0",
+          "line_color": "#175eb5"
+        },
+        {
+          "min_in": 6,
+          "max_in": 8,
+          "label": "6\"\u20138\"",
+          "color": "#2756c7",
+          "line_color": "#143794"
+        },
+        {
+          "min_in": 8,
+          "max_in": 12,
+          "label": "8\"\u201312\"",
+          "color": "#5842c9",
+          "line_color": "#372199"
+        },
+        {
+          "min_in": 12,
+          "max_in": 18,
+          "label": "12\"\u201318\"",
+          "color": "#8739c2",
+          "line_color": "#5e1c94"
+        },
+        {
+          "min_in": 18,
+          "max_in": 24,
+          "label": "18\"\u201324\"",
+          "color": "#b833a8",
+          "line_color": "#87197a"
+        },
+        {
+          "min_in": 24,
+          "max_in": 36,
+          "label": "24\"\u201336\"",
+          "color": "#de357c",
+          "line_color": "#a31853"
+        },
+        {
+          "min_in": 36,
+          "max_in": null,
+          "label": "36\"+",
+          "color": "#f25c6b",
+          "line_color": "#b81d37"
+        }
+      ],
+      "size_kb": 176.4
+    },
+    {
+      "key": "1w",
+      "label": "1 Week (7d)",
+      "short_label": "1W",
+      "file": "data/contours_1w.geojson",
+      "dates": {
+        "start": "2026-12-23T12:00:00+00:00",
+        "end": "2026-12-30T12:00:00+00:00"
+      },
+      "source_file": "sfav2_CONUS_2026093012_to_2026123012.tif - sfav2_CONUS_2026093012_to_2026122312.tif",
+      "stats": {
+        "min": 0.0,
+        "max": 112.94,
+        "p99": 21.63,
+        "mean_gt0": 4.21
+      },
+      "legend": [
+        {
+          "min_in": 1,
+          "max_in": 2,
+          "label": "1\"\u20132\"",
+          "color": "#dff3ff",
+          "line_color": "#7cc4f5"
+        },
+        {
+          "min_in": 2,
+          "max_in": 4,
+          "label": "2\"\u20134\"",
+          "color": "#a9dcff",
+          "line_color": "#4da6eb"
+        },
+        {
+          "min_in": 4,
+          "max_in": 6,
+          "label": "4\"\u20136\"",
+          "color": "#63b3f7",
+          "line_color": "#2b82d4"
+        },
+        {
+          "min_in": 6,
+          "max_in": 12,
+          "label": "6\"\u201312\"",
+          "color": "#2d82e0",
+          "line_color": "#175eb5"
+        },
+        {
+          "min_in": 12,
+          "max_in": 18,
+          "label": "12\"\u201318\"",
+          "color": "#2756c7",
+          "line_color": "#143794"
+        },
+        {
+          "min_in": 18,
+          "max_in": 24,
+          "label": "18\"\u201324\"",
+          "color": "#5842c9",
+          "line_color": "#372199"
+        },
+        {
+          "min_in": 24,
+          "max_in": 36,
+          "label": "24\"\u201336\"",
+          "color": "#8739c2",
+          "line_color": "#5e1c94"
+        },
+        {
+          "min_in": 36,
+          "max_in": 48,
+          "label": "36\"\u201348\"",
+          "color": "#b833a8",
+          "line_color": "#87197a"
+        },
+        {
+          "min_in": 48,
+          "max_in": 72,
+          "label": "48\"\u201372\"",
+          "color": "#de357c",
+          "line_color": "#a31853"
+        },
+        {
+          "min_in": 72,
+          "max_in": null,
+          "label": "72\"+",
+          "color": "#f25c6b",
+          "line_color": "#b81d37"
+        }
+      ],
+      "size_kb": 293.5
+    },
+    {
+      "key": "1m",
+      "label": "1 Month (30d)",
+      "short_label": "1M",
+      "file": "data/contours_1m.geojson",
+      "dates": {
+        "start": "2026-11-30T12:00:00+00:00",
+        "end": "2026-12-30T12:00:00+00:00"
+      },
+      "source_file": "sfav2_CONUS_2026093012_to_2026123012.tif - sfav2_CONUS_2026093012_to_2026113012.tif",
+      "stats": {
+        "min": 0.0,
+        "max": 245.99,
+        "p99": 63.61,
+        "mean_gt0": 7.77
+      },
+      "legend": [
+        {
+          "min_in": 2,
+          "max_in": 6,
+          "label": "2\"\u20136\"",
+          "color": "#dff3ff",
+          "line_color": "#7cc4f5"
+        },
+        {
+          "min_in": 6,
+          "max_in": 12,
+          "label": "6\"\u201312\"",
+          "color": "#a9dcff",
+          "line_color": "#4da6eb"
+        },
+        {
+          "min_in": 12,
+          "max_in": 18,
+          "label": "12\"\u201318\"",
+          "color": "#63b3f7",
+          "line_color": "#2b82d4"
+        },
+        {
+          "min_in": 18,
+          "max_in": 24,
+          "label": "18\"\u201324\"",
+          "color": "#2d82e0",
+          "line_color": "#175eb5"
+        },
+        {
+          "min_in": 24,
+          "max_in": 36,
+          "label": "24\"\u201336\"",
+          "color": "#2756c7",
+          "line_color": "#143794"
+        },
+        {
+          "min_in": 36,
+          "max_in": 48,
+          "label": "36\"\u201348\"",
+          "color": "#5842c9",
+          "line_color": "#372199"
+        },
+        {
+          "min_in": 48,
+          "max_in": 72,
+          "label": "48\"\u201372\"",
+          "color": "#8739c2",
+          "line_color": "#5e1c94"
+        },
+        {
+          "min_in": 72,
+          "max_in": 96,
+          "label": "72\"\u201396\"",
+          "color": "#b833a8",
+          "line_color": "#87197a"
+        },
+        {
+          "min_in": 96,
+          "max_in": 144,
+          "label": "96\"\u2013144\"",
+          "color": "#de357c",
+          "line_color": "#a31853"
+        },
+        {
+          "min_in": 144,
+          "max_in": null,
+          "label": "144\"+",
+          "color": "#f25c6b",
+          "line_color": "#b81d37"
+        }
+      ],
+      "size_kb": 464.4
+    },
+    {
+      "key": "season",
+      "label": "Season to Date",
+      "short_label": "Season",
+      "file": "data/contours_season.geojson",
+      "dates": {
+        "start": "2026-09-30T12:00:00+00:00",
+        "end": "2026-12-30T12:00:00+00:00"
+      },
+      "source_file": "sfav2_CONUS_2026093012_to_2026123012.tif",
+      "stats": {
+        "min": 0.0,
+        "max": 399.41,
+        "p99": 110.25,
+        "mean_gt0": 12.19
+      },
+      "legend": [
+        {
+          "min_in": 6,
+          "max_in": 12,
+          "label": "6\"\u201312\"",
+          "color": "#dff3ff",
+          "line_color": "#7cc4f5"
+        },
+        {
+          "min_in": 12,
+          "max_in": 24,
+          "label": "12\"\u201324\"",
+          "color": "#a9dcff",
+          "line_color": "#4da6eb"
+        },
+        {
+          "min_in": 24,
+          "max_in": 48,
+          "label": "24\"\u201348\"",
+          "color": "#63b3f7",
+          "line_color": "#2b82d4"
+        },
+        {
+          "min_in": 48,
+          "max_in": 72,
+          "label": "48\"\u201372\"",
+          "color": "#2d82e0",
+          "line_color": "#175eb5"
+        },
+        {
+          "min_in": 72,
+          "max_in": 96,
+          "label": "72\"\u201396\"",
+          "color": "#2756c7",
+          "line_color": "#143794"
+        },
+        {
+          "min_in": 96,
+          "max_in": 144,
+          "label": "96\"\u2013144\"",
+          "color": "#5842c9",
+          "line_color": "#372199"
+        },
+        {
+          "min_in": 144,
+          "max_in": 192,
+          "label": "144\"\u2013192\"",
+          "color": "#8739c2",
+          "line_color": "#5e1c94"
+        },
+        {
+          "min_in": 192,
+          "max_in": 240,
+          "label": "192\"\u2013240\"",
+          "color": "#b833a8",
+          "line_color": "#87197a"
+        },
+        {
+          "min_in": 240,
+          "max_in": 360,
+          "label": "240\"\u2013360\"",
+          "color": "#de357c",
+          "line_color": "#a31853"
+        },
+        {
+          "min_in": 360,
+          "max_in": null,
+          "label": "360\"+",
+          "color": "#f25c6b",
+          "line_color": "#b81d37"
+        }
+      ],
+      "size_kb": 363.5
+    }
+  ],
+  "resorts": {
+    "total": 84,
+    "open": 79,
+    "live_feed": 51,
+    "forecasts": 84
+  },
+  "forecast": {
+    "source": "NOAA NWS NDFD",
+    "max_hours": 72,
+    "legend": [
+      {
+        "min_in": 0.1,
+        "max_in": 1,
+        "label": "<1\"",
+        "color": "#dff3ff",
+        "line_color": "#7cc4f5"
+      },
+      {
+        "min_in": 1,
+        "max_in": 2,
+        "label": "1\"\u20132\"",
+        "color": "#a9dcff",
+        "line_color": "#4da6eb"
+      },
+      {
+        "min_in": 2,
+        "max_in": 3,
+        "label": "2\"\u20133\"",
+        "color": "#63b3f7",
+        "line_color": "#2b82d4"
+      },
+      {
+        "min_in": 3,
+        "max_in": 6,
+        "label": "3\"\u20136\"",
+        "color": "#2d82e0",
+        "line_color": "#175eb5"
+      },
+      {
+        "min_in": 6,
+        "max_in": 12,
+        "label": "6\"\u201312\"",
+        "color": "#2756c7",
+        "line_color": "#143794"
+      },
+      {
+        "min_in": 12,
+        "max_in": 18,
+        "label": "12\"\u201318\"",
+        "color": "#5842c9",
+        "line_color": "#372199"
+      },
+      {
+        "min_in": 18,
+        "max_in": 24,
+        "label": "18\"\u201324\"",
+        "color": "#8739c2",
+        "line_color": "#5e1c94"
+      },
+      {
+        "min_in": 24,
+        "max_in": 36,
+        "label": "24\"\u201336\"",
+        "color": "#b833a8",
+        "line_color": "#87197a"
+      },
+      {
+        "min_in": 36,
+        "max_in": null,
+        "label": "36\"+",
+        "color": "#f25c6b",
+        "line_color": "#b81d37"
+      }
+    ],
+    "steps": [
+      {
+        "key": "f06h",
+        "lead_hours": 6,
+        "label": "+6h",
+        "from": "2026-12-30T12:00:00+00:00",
+        "to": "2026-12-30T17:59:59+00:00",
+        "file": "data/forecast_f06h.geojson",
+        "size_kb": 298.0,
+        "band_count": 7
+      },
+      {
+        "key": "f12h",
+        "lead_hours": 12,
+        "label": "+12h",
+        "from": "2026-12-30T18:00:01+00:00",
+        "to": "2026-12-30T23:59:59+00:00",
+        "file": "data/forecast_f12h.geojson",
+        "size_kb": 519.1,
+        "band_count": 9
+      },
+      {
+        "key": "f18h",
+        "lead_hours": 18,
+        "label": "+18h",
+        "from": "2026-12-31T00:00:01+00:00",
+        "to": "2026-12-31T05:59:59+00:00",
+        "file": "data/forecast_f18h.geojson",
+        "size_kb": 673.2,
+        "band_count": 9
+      },
+      {
+        "key": "f24h",
+        "lead_hours": 24,
+        "label": "+24h",
+        "from": "2026-12-31T06:00:01+00:00",
+        "to": "2026-12-31T11:59:59+00:00",
+        "file": "data/forecast_f24h.geojson",
+        "size_kb": 741.8,
+        "band_count": 9
+      },
+      {
+        "key": "f30h",
+        "lead_hours": 30,
+        "label": "+30h",
+        "from": "2026-12-31T12:00:01+00:00",
+        "to": "2026-12-31T17:59:59+00:00",
+        "file": "data/forecast_f30h.geojson",
+        "size_kb": 809.0,
+        "band_count": 9
+      },
+      {
+        "key": "f36h",
+        "lead_hours": 36,
+        "label": "+36h",
+        "from": "2026-12-31T18:00:01+00:00",
+        "to": "2026-12-31T23:59:59+00:00",
+        "file": "data/forecast_f36h.geojson",
+        "size_kb": 907.6,
+        "band_count": 9
+      },
+      {
+        "key": "f42h",
+        "lead_hours": 42,
+        "label": "+42h",
+        "from": "2027-01-01T00:00:01+00:00",
+        "to": "2027-01-01T05:59:59+00:00",
+        "file": "data/forecast_f42h.geojson",
+        "size_kb": 950.2,
+        "band_count": 9
+      },
+      {
+        "key": "f48h",
+        "lead_hours": 48,
+        "label": "+48h",
+        "from": "2027-01-01T06:00:01+00:00",
+        "to": "2027-01-01T11:59:59+00:00",
+        "file": "data/forecast_f48h.geojson",
+        "size_kb": 981.5,
+        "band_count": 9
+      },
+      {
+        "key": "f54h",
+        "lead_hours": 54,
+        "label": "+54h",
+        "from": "2027-01-01T12:00:01+00:00",
+        "to": "2027-01-01T17:59:59+00:00",
+        "file": "data/forecast_f54h.geojson",
+        "size_kb": 999.1,
+        "band_count": 9
+      },
+      {
+        "key": "f60h",
+        "lead_hours": 60,
+        "label": "+60h",
+        "from": "2027-01-01T18:00:01+00:00",
+        "to": "2027-01-01T23:59:59+00:00",
+        "file": "data/forecast_f60h.geojson",
+        "size_kb": 1031.0,
+        "band_count": 9
+      },
+      {
+        "key": "f66h",
+        "lead_hours": 66,
+        "label": "+66h",
+        "from": "2027-01-02T00:00:01+00:00",
+        "to": "2027-01-02T05:59:59+00:00",
+        "file": "data/forecast_f66h.geojson",
+        "size_kb": 1082.2,
+        "band_count": 9
+      },
+      {
+        "key": "f72h",
+        "lead_hours": 72,
+        "label": "+72h",
+        "from": "2027-01-02T06:00:01+00:00",
+        "to": "2027-01-02T11:58:59+00:00",
+        "file": "data/forecast_f72h.geojson",
+        "size_kb": 1125.8,
+        "band_count": 9
+      }
+    ]
+  },
+  "snapshots": [
+    "snowfall_snapshot_1d.png",
+    "snowfall_snapshot_1w.png",
+    "snowfall_snapshot.png"
+  ]
+}

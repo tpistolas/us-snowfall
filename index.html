@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Snowfall &amp; Ski Resorts</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- Top-left floating control panel -->
+  <aside id="controls-panel" class="glass-panel">
+    <div class="panel-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">❄</span>
+        <div>
+          <h1>US Snowfall</h1>
+          <p class="subtitle">NOAA NOHRSC &amp; Live Resorts</p>
+        </div>
+      </div>
+      <button id="collapse-btn" class="icon-btn" title="Collapse controls" aria-label="Collapse controls">−</button>
+    </div>
+
+    <div id="controls-body">
+      <div class="control-group">
+        <label for="timeframe-select">Snowfall Timeframe</label>
+        <select id="timeframe-select">
+          <option value="1d">1 Day (24h)</option>
+          <option value="1w" selected>1 Week (7d)</option>
+          <option value="1m">1 Month (30d)</option>
+          <option value="season">Season to Date</option>
+          <option value="forecast">Upcoming Forecast (72h)</option>
+        </select>
+        <div id="timeframe-dates" class="meta-line">Loading snowfall dates…</div>
+      </div>
+
+      <div class="control-group search-group">
+        <label for="resort-search">Find Resort</label>
+        <input
+          id="resort-search"
+          type="search"
+          placeholder="Search Vail, Snowbird, Stowe…"
+          autocomplete="off"
+        />
+        <ul id="search-results" class="search-dropdown hidden"></ul>
+      </div>
+
+      <div class="control-group">
+        <div class="slider-row">
+          <label for="opacity-slider">Gradient Opacity</label>
+          <span id="opacity-value">65%</span>
+        </div>
+        <input id="opacity-slider" type="range" min="15" max="95" value="65" />
+      </div>
+
+      <div class="toggles-grid">
+        <label class="toggle-item">
+          <input id="toggle-resorts" type="checkbox" checked />
+          <span>Show resorts</span>
+        </label>
+        <label class="toggle-item">
+          <input id="toggle-open-only" type="checkbox" checked />
+          <span>Open only</span>
+        </label>
+        <label class="toggle-item">
+          <input id="toggle-lines" type="checkbox" checked />
+          <span>Contour lines</span>
+        </label>
+        <label class="toggle-item">
+          <input id="toggle-top-tables" type="checkbox" checked />
+          <span>Top 5 tables</span>
+        </label>
+      </div>
+
+      <button
+        id="refresh-data-btn"
+        type="button"
+        class="refresh-btn hidden"
+        title="Pull fresh NOAA snowfall, resort status, and forecasts (~45s)"
+      >
+        <span class="refresh-icon" aria-hidden="true">↻</span>
+        <span class="refresh-label">Refresh Live Data</span>
+      </button>
+
+      <div class="stats-footer">
+        <span id="resort-summary">—</span>
+        <span id="updated-at">—</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Top-center interactive 72-hour forecast slider -->
+  <div id="forecast-bar" class="glass-panel hidden">
+    <button
+      id="forecast-play-btn"
+      type="button"
+      class="play-btn"
+      title="Animate 72-hour snowfall forecast"
+      aria-label="Play forecast animation"
+    >▶</button>
+    <div class="forecast-main">
+      <div class="forecast-header">
+        <span class="forecast-title">Forecast</span>
+        <span id="forecast-readout" class="forecast-readout">Observed (Drag →)</span>
+      </div>
+      <input
+        id="forecast-slider"
+        type="range"
+        min="0"
+        max="12"
+        value="0"
+        step="1"
+        aria-label="Forecast hours ahead"
+      />
+      <div class="forecast-ticks">
+        <span>Now</span>
+        <span>+24h</span>
+        <span>+48h</span>
+        <span>+72h</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle live snowfall band readout on cursor hover -->
+  <div id="band-readout" class="glass-pill hidden"></div>
+
+  <!-- Bottom dock: Snowfall Key + 3 Top 5 Leaderboards -->
+  <div id="bottom-dock">
+    <div id="legend-panel" class="glass-panel">
+      <div class="legend-title">
+        <span id="legend-heading">Snowfall (inches)</span>
+        <span id="legend-max" class="legend-max"></span>
+      </div>
+      <div id="legend-items" class="legend-grid"></div>
+      <div class="legend-dots">
+        <span><i class="dot dot-live"></i> Live Feed Open</span>
+        <span><i class="dot dot-seasonal"></i> Seasonal</span>
+        <span><i class="dot dot-closed"></i> Closed</span>
+      </div>
+    </div>
+
+    <section id="top-card-1d" class="glass-panel top-card" data-tf="1d">
+      <button type="button" class="top-card-header" data-tf="1d" title="Show 1 Day snowfall map">
+        <span class="top-card-title">Top 5 · 1 Day</span>
+        <span class="top-card-hint">24h</span>
+      </button>
+      <ol id="top-list-1d" class="top-list"></ol>
+    </section>
+
+    <section id="top-card-1w" class="glass-panel top-card" data-tf="1w">
+      <button type="button" class="top-card-header" data-tf="1w" title="Show 1 Week snowfall map">
+        <span class="top-card-title">Top 5 · 1 Week</span>
+        <span class="top-card-hint">7d</span>
+      </button>
+      <ol id="top-list-1w" class="top-list"></ol>
+    </section>
+
+    <section id="top-card-season" class="glass-panel top-card" data-tf="season">
+      <button type="button" class="top-card-header" data-tf="season" title="Show Season snowfall map">
+        <span class="top-card-title">Top 5 · Season</span>
+        <span class="top-card-hint">YTD</span>
+      </button>
+      <ol id="top-list-season" class="top-list"></ol>
+    </section>
+  </div>
+
+  <!-- Loading overlay -->
+  <div id="loading-toast" class="glass-pill">Loading snowfall data…</div>
+
+  <!-- Error banner -->
+  <div id="error-banner" class="error-banner hidden"></div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
